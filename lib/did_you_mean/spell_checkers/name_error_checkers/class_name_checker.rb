@@ -14,7 +14,7 @@ module DidYouMean
       @corrections ||= SpellChecker.new(dictionary: class_names)
                          .correct(class_name)
                          .map(&:full_name)
-                         .reject {|qualified_name| @original_message.include?(qualified_name) }
+                         .reject {|qualified_name| @original_message.match?(/(?<![[:word:]])#{Regexp.escape(qualified_name)}(?![[:word:]])/) }
     end
 
     def class_names

@@ -35,6 +35,11 @@ class ClassNameCheckTest < Test::Unit::TestCase
     assert_correction "Book", error.corrections
   end
 
+  def test_corrections_include_name_that_is_a_prefix_of_user_input
+    error = assert_raise(NameError) { ::Bookk }
+    assert_correction "Book", error.corrections
+  end
+
   def test_corrections_include_case_specific_class_name
     error = assert_raise(NameError) { ::Acronym }
     assert_correction "ACRONYM", error.corrections

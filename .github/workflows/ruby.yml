@@ -33,6 +33,7 @@ jobs:
         RUBYOPT='--disable-did_you_mean' rake
 
   benchmark:
+    if: ${{ false }} # Temporarily skip until Ruby 3.3.6 setup is fixed.
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7

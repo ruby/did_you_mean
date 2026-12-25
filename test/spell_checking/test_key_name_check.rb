@@ -35,6 +35,14 @@ class KeyNameCheckTest < Test::Unit::TestCase
     assert_match %(Did you mean?  :foo_1), get_message(error)
   end
 
+  def test_correct_string_hash_keys_with_symbol_value
+    hash = { "foo_1" => 1, "bar_2" => 2 }
+
+    error = assert_raise(KeyError) { hash.fetch(:foo_1) }
+    assert_correction %("foo_1"), error.corrections
+    assert_match %(Did you mean?  "foo_1"), get_message(error)
+  end
+
   def test_skips_fuzzy_matches_for_long_keys
     key = "a" * 128
     error = assert_raise(KeyError) { { key => 1 }.fetch(key + "b") }

@@ -17,4 +17,15 @@ class PatternKeyNameCheckTest < Test::Unit::TestCase
     assert_correction ":foo", error.corrections
     assert_match "Did you mean?  :foo", get_message(error)
   end
+
+  def test_corrects_string_hash_key_name_with_single_pattern_match
+    error = assert_raise(NoMatchingPatternKeyError) do
+      eval(<<~RUBY, binding, __FILE__, __LINE__)
+        hash = {"foo" => 1}
+        hash => {foo: Integer}
+      RUBY
+    end
+
+    assert_correction %("foo"), error.corrections
+  end
 end

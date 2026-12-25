@@ -1,6 +1,10 @@
-## Unreleased
+## [v2.0.1](https://github.com/ruby/did_you_mean/tree/v2.0.1)
 
-- Skip fuzzy comparisons for inputs and dictionary entries longer than 128 characters by default. Use `max_input_length:` to configure the limit in `DidYouMean::SpellChecker.new`.
+## What's Changed
+
+- `DidYouMean::SpellChecker` now returns no suggestions for inputs longer than 128 characters and skips dictionary entries longer than 128 characters. Set `max_input_length:` in `DidYouMean::SpellChecker.new` to change both limits ([<tt>a21ad98</tt>](https://github.com/ruby/did_you_mean/commit/a21ad98a9acad501bcc38700cf47856e43166b11)).
+
+**Full Changelog** : [<tt>v2.0.0...v2.0.1</tt>](https://github.com/ruby/did_you_mean/compare/v2.0.0...v2.0.1)
 
 ## [v2.0.0](https://github.com/ruby/did_you_mean/tree/v2.0.0)
 

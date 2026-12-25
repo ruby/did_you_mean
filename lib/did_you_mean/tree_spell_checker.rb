@@ -40,8 +40,8 @@ module DidYouMean
       path_with_separator = "#{path}#{separator}"
 
       dictionary
-        .select {|str| str.include?(path_with_separator) }
-        .map {|str| str.gsub(path_with_separator, '') }
+        .select {|str| str.start_with?(path_with_separator) }
+        .map {|str| str.delete_prefix(path_with_separator) }
     end
 
     def plausible_dimensions(input)

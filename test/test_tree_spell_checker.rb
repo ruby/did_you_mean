@@ -125,6 +125,13 @@ class TreeSpellCheckerTest < Test::Unit::TestCase
     assert_equal %w[abcd_spec.rb efgh_spec.rb], names
   end
 
+  def test_does_not_find_leaves_in_a_path_with_the_same_suffix
+    tree_spell_checker = DidYouMean::TreeSpellChecker.new(dictionary: %w[lib/foo.rb lib/baz.rb xlib/bar.rb])
+
+    assert_equal %w[foo.rb baz.rb], tree_spell_checker.find_leaves("lib")
+    assert_equal [], tree_spell_checker.correct("lib/xbr.rb")
+  end
+
   def test_works_out_nodes
     exp_paths = ["spec/models/concerns",
                  "spec/models/confirms",

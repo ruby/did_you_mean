@@ -13,6 +13,13 @@ module DidYouMean
     end
 
     def correct(input)
+      if separator && !augment && !input.index(separator)
+        root_leaves = dictionary.reject { |word| word.index(separator) }
+        return [] if root_leaves.include?(input)
+
+        return ::DidYouMean::SpellChecker.new(dictionary: root_leaves).correct(input)
+      end
+
       plausibles = plausible_dimensions(input)
       return fall_back_to_normal_spell_check(input) if plausibles.empty?
 

@@ -87,6 +87,23 @@ class TreeSpellCheckerTest < Test::Unit::TestCase
     assert_tree_spell "test/spell_checker_test.rb", input: "test/spell_checker_test.r", dictionary: MINI_DIRECTORIES
   end
 
+  def test_corrects_root_leaves
+    assert_tree_spell "typo", input: "tyop", dictionary: %w[dir/typo typo]
+    assert_tree_spell %w[typo typos], input: "typpo", dictionary: %w[typo typos]
+    assert_tree_spell "build", input: "bulid", dictionary: %w[test:build build], separator: ":"
+  end
+
+  def test_root_leaves_must_be_similar
+    assert_tree_spell [], input: "a", dictionary: %w[dir/typo typo]
+    assert_tree_spell [], input: "typo", dictionary: %w[typo typos]
+    assert_tree_spell [], input: "tyop", dictionary: []
+  end
+
+  def test_root_corrections_exclude_nested_paths
+    assert_tree_spell "typo", input: "tyop", dictionary: %w[tyop/a typo]
+    assert_tree_spell [], input: "tyop", dictionary: %w[tyop/a]
+  end
+
   def test_no_plausible_states
     assert_tree_spell [], input: "testspell_checker_test.rb", dictionary: MINI_DIRECTORIES
   end

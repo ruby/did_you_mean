@@ -152,6 +152,14 @@ class TreeSpellCheckerTest < Test::Unit::TestCase
     assert_equal [["spec"], %w[models modals controllers], %w[concerns confirms]], states
   end
 
+  def test_empty_dictionary
+    checker = DidYouMean::TreeSpellChecker.new(dictionary: [])
+
+    assert_equal [], checker.correct("lib/missing")
+    assert_equal 0, checker.tree_depth
+    assert_equal [], checker.dimensions
+  end
+
   def test_parses_elementary_dictionary
     dimensions = DidYouMean::TreeSpellChecker
                    .new(dictionary: %w(spec/models/user_spec.rb spec/services/account_spec.rb))

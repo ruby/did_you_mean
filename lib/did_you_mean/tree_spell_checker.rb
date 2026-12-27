@@ -27,7 +27,7 @@ module DidYouMean
     end
 
     def tree_depth
-      @tree_depth ||= dictionary_without_leaves.max { |a, b| a.size <=> b.size }.size
+      @tree_depth ||= dictionary_without_leaves.max_by(&:size)&.size || 0
     end
 
     def dimensions
